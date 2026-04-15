@@ -1,0 +1,38 @@
+# Local configuration and secrets
+config
+.env
+*.env
+
+# SSH keys (should never be committed)
+keys/
+*.key
+*.pub
+id_rsa
+id_rsa.pub
+**/keys/*
+
+# Session information
+.session_info
+*.session
+*.state
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+/cache/
+/tmp/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.vscode/
+.idea/
+
+# Package management
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

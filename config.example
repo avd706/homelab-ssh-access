@@ -1,0 +1,27 @@
+# OPNsense Configuration
+# Get these from: System → Access → Users → [your user] → Edit → API Keys
+OPNSENSE_URL="https://your-opnsense.domain"  # e.g., https://opnsense.yourdomain.com
+OPNSENSE_API_KEY="your_api_key_here"
+OPNSENSE_API_SECRET="your_api_secret_here"
+
+# LXC Configuration
+LXC_HOST="10.0.0.100"  # Your LXC container's internal IP
+LXC_USER="root"        # Username for SSH access to LXC
+LXC_SSH_PORT=22        # Current SSH port of LXC (will be changed temporarily)
+
+# Telegram Configuration (Optional but recommended)
+# Get from @BotFather on Telegram
+TELEGRAM_BOT_TOKEN="123456789:ABCdefGhIJKlmnoPqrStuVwxyz1234567890"
+TELEGRAM_CHAT_ID="987654321"
+
+# SSH Key Configuration
+SSH_KEY_NAME="homelab_temp_access"  # Base name for key files
+SSH_KEY_BITS=4096                   # Key strength (2048, 3072, 4096)
+
+# Port Range for Random Selection
+MIN_PORT=10000
+MAX_PORT=65535
+
+# Script Behavior
+VERBOSE=false    # Set to true for debug output
+AUTO_CLEANUP_HOURS=4  # Auto cleanup after N hours (safety feature)
