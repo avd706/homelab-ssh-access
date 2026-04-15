@@ -5,7 +5,7 @@ You've got the credentials and LXC IP ready. I just need:
 2. **Your LXC SSH username**
 
 ## 🔍 Common OPNsense URLs in 10.10.255.0/24 Network:
-Since your LXC is at `10.10.255.254`, try these:
+Since your LXC is at `<opnsense_ip>`, try these:
 
 ### 🎯 **Most Likely Candidates:**
 ```
@@ -52,7 +52,7 @@ LXC_USER="your-ssh-username-here"
 ## ✅ **What I've Already Verified:**
 - ✅ Your OPNsense API credentials are valid format
 - ✅ Certificate error handling is built-in (`-k` flag for self-signed certs)
-- ✅ LXC IP confirmed: `10.10.255.254`
+- ✅ LXC IP confirmed: `<opnsense_ip>`
 - ✅ All scripts built and syntax-checked
 - ✅ System recovered and stable
 

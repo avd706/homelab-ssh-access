@@ -1,11 +1,11 @@
 # 🔄 UPDATE: Non-Standard OPNsense IP Detected
 
-You mentioned you have a **non-standard IP for OPNsense** - this explains why we couldn't reach the API at `10.10.255.254:8888`.
+You mentioned you have a **non-standard IP for OPNsense** - this explains why we couldn't reach the API at `<opnsense_ip>:<opnsense_port>`.
 
 ## 📋 **What We Know:**
-✅ **LXC IP**: `10.10.11.239` (you confirmed this)
+✅ **LXC IP**: `<lxc_ip>` (you confirmed this)
 ✅ **Your OPNsense API Credentials**: Valid format from the file you shared
-✅ **OPNsense is on non-standard IP** (not `10.10.255.254`)
+✅ **OPNsense is on non-standard IP** (not `<opnsense_ip>`)
 ✅ **System is ready**: All scripts built, system recovered, waiting for config
 
 ## 🎯 **What I Need From You:**
@@ -17,17 +17,17 @@ Examples:
 - `https://192.168.1.1:8443`
 - `https://opnsense.yourlan.local`  
 - `https://10.0.0.1:443`
-- `https://firewall.home:8888`
+- `https://firewall.home:<opnsense_port>`
 
 ### **2. 👤 Your LXC SSH Username** 
-What username do you use to SSH into your LXC at `10.10.11.239`?
+What username do you use to SSH into your LXC at `<lxc_ip>`?
 Common: `root`, `admin`, `ubuntu`, or your username
 
 ## 🚀 **Once You Provide This:**
 I'll immediately:
 1. Update config with your correct OPNsense URL
 2. Test API connection (verify credentials work)  
-3. Test LXC SSH connection to `10.10.11.239`
+3. Test LXC SSH connection to `<lxc_ip>`
 4. Run full validation
 5. Give you exact usage commands
 

@@ -4,7 +4,7 @@ You've almost got everything ready! Just a few quick steps to complete the setup
 
 ## 🔑 What You've Already Provided:
 ✅ **OPNsense API Credentials** - From the file you shared
-✅ **LXC IP Address** - `10.10.255.254` 
+✅ **LXC IP Address** - `<opnsense_ip>` 
 
 ## 📝 What You Need to Provide:
 
@@ -19,7 +19,7 @@ Common examples:
 **Please tell me your OPNsense access URL and I'll update the config.**
 
 ### 2. **LXC SSH Username**
-What username do you use to SSH into your LXC at `10.10.255.254`?
+What username do you use to SSH into your LXC at `<opnsense_ip>`?
 Common options: `root`, `admin`, `ubuntu`, `your_username`
 
 ## 🔧 Once You Provide This Information:
@@ -66,6 +66,6 @@ Then run: `./ssh-manager.sh setup`
 
 **Reply with:**
 1. Your OPNsense access URL (what you type in browser to reach OPNsense GUI)
-2. Your LXC SSH username (what you use to SSH into 10.10.255.254)
+2. Your LXC SSH username (what you use to SSH into <opnsense_ip>)
 
 And I'll get you ready to go! 🔐

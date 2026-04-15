@@ -3,18 +3,18 @@
 The OPNsense API connection is currently failing with a 400 Bad Request error. This is commonly caused by one of several issues that are easy to fix.
 
 ## 🔍 **Current Status:**
-- ✅ OPNsense web interface reachable: `https://10.10.255.254:8888`
-- ✅ API endpoint reachable: `https://10.10.255.254:8888/api/core/firmware/status` 
+- ✅ OPNsense web interface reachable: `https://<opnsense_ip>:<opnsense_port>`
+- ✅ API endpoint reachable: `https://<opnsense_ip>:<opnsense_port>/api/core/firmware/status` 
 - ❌ API authentication failing: HTTP 400 Bad Request
 - ✅ Your API credentials appear to be valid format
-- ✅ LXC configuration ready: `10.10.11.239`
+- ✅ LXC configuration ready: `<lxc_ip>`
 
 ## 🛠️ **Common Fixes:**
 
 ### **1. Enable API Service in OPNsense GUI**
 Sometimes the API service needs to be explicitly enabled:
 
-1. Log into OPNsense web interface: `https://10.10.255.254:8888`
+1. Log into OPNsense web interface: `https://<opnsense_ip>:<opnsense_port>`
 2. Go to: **System → Settings → Administration**
 3. Check: **Enable API** 
 4. Click **Save**
@@ -43,17 +43,17 @@ The OPNsense API structure can vary. Let's test some alternatives:
 
 ```bash
 # Test basic connectivity
-curl -k -s "https://10.10.255.254:8888/api/core/system/health" \
+curl -k -s "https://<opnsense_ip>:<opnsense_port>/api/core/system/health" \
   -H "Authorization: Basic [YOUR_BASE64_CRED]" \
   -H "Content-Type: application/json"
 
 # Try firmware endpoint (what we tried)
-curl -k -s "https://10.10.255.254:8888/api/core/firmware/status" \
+curl -k -s "https://<opnsense_ip>:<opnsense_port>/api/core/firmware/status" \
   -H "Authorization: Basic [YOUR_BASE64_CRED]" \
   -H "Content-Type: application/json"
 
 # Try alternatives
-curl -k -s "https://10.10.255.254:8888/api/firmware/status" \
+curl -k -s "https://<opnsense_ip>:<opnsense_port>/api/firmware/status" \
   -H "Authorization: Basic [YOUR_BASE64_CRED]" \
   -H "Content-Type: application/json"
 ```
@@ -78,14 +78,14 @@ Some older OPNsense versions have different API structures:
 
 ```bash
 # Test 1: Basic connectivity (should work)
-curl -k -s "https://10.10.255.254:8888/" | grep -i opnsense
+curl -k -s "https://<opnsense_ip>:<opnsense_port>/" | grep -i opnsense
 
 # Test 2: API reachability (should connect)
-curl -k -s -o /dev/null -w "%{http_code}" "https://10.10.255.254:8888/api/" \
+curl -k -s -o /dev/null -w "%{http_code}" "https://<opnsense_ip>:<opnsense_port>/api/" \
   -H "Authorization: Basic [YOUR_BASE64_CRED]"
 
 # Test 3: Try health endpoint
-curl -k -s "https://10.10.255.254:8888/api/core/system/health" \
+curl -k -s "https://<opnsense_ip>:<opnsense_port>/api/core/system/health" \
   -H "Authorization: Basic [YOUR_BASE64_CRED]" \
   -H "Content-Type: application/json"
 
@@ -97,7 +97,7 @@ curl -k -s "https://10.10.255.254:8888/api/core/system/health" \
 
 After you get the API working, I'll immediately:
 1. Test the full SSH access flow
-2. Validate LXC SSH connection to `10.10.11.239`
+2. Validate LXC SSH connection to `<lxc_ip>`
 3. Run a complete setup/cleanup cycle test
 4. Give you the exact usage commands
 
@@ -107,7 +107,7 @@ The most common issue is simply that the **API service needs to be enabled** in 
 ---
 
 **🎯 Next Steps:**
-1. Log into your OPNsense GUI at `https://10.10.255.254:8888`
+1. Log into your OPNsense GUI at `https://<opnsense_ip>:<opnsense_port>`
 2. Enable API service (System → Settings → Administration → Enable API)
 3. Save and wait 10 seconds
 4. Let me know when done - I'll test the connection immediately
